@@ -5,7 +5,7 @@ async function home(){book=null;$('reader').hidden=true;$('home').hidden=false;c
   const x=document.createElement('button');x.textContent='Delete';x.onclick=async()=>{if(x.textContent==='Delete'){x.textContent='Sure?';return}await store('books','delete',b.id);home()};
   row.append(o,x);list.append(row)}}
 
-let book=null,page=0,sample;const busy=new Set();
+let book=null,page=0,sample;
 const ready=(window.claude?.use?window.claude.use('sample'):Promise.resolve(null)).then(s=>sample=s).catch(()=>sample=null);
 async function open_(id){book=await store('books','get',id);page=Math.min(get('pos-'+id,0),book.pages.length-1);$('home').hidden=true;$('reader').hidden=false;$('name').textContent=book.title;show()}
 const key=()=>book.id+':'+page;
@@ -14,7 +14,7 @@ async function show(){const k=key(),paras=book.pages[page];put('pos-'+book.id,pa
  $('count').textContent=`${page+1} / ${book.pages.length}`;$('prev').disabled=!page;$('next').disabled=page>=book.pages.length-1;
  $('status').textContent='';$('go').hidden=true;draw(paras,null);
  const help=await store('help','get',k);if(!book||k!==key())return;
- if(help){draw(paras,help);return}
+ if(help){draw(paras,help);if(auto)prefetch();return}
  if(auto)translate();else $('go').hidden=false}
 function draw(paras,help){const words=new Map();
  for(const w of help?.words||[]){const e=String(w.en||'').toLowerCase();if(e&&!known.has(e))words.set(e,String(w.bn||''))}
