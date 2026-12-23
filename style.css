@@ -12,3 +12,4 @@ button:disabled{opacity:.4} [hidden]{display:none!important} .mut{color:var(--mu
 ruby{cursor:pointer;border-bottom:2px dotted var(--acc)}rt{font:12px/1.2 system-ui,sans-serif;color:var(--acc)}
 .bn{font:16px/1.7 system-ui,sans-serif;color:var(--mut);border-left:3px solid var(--acc);padding-left:10px;margin:-8px 0 20px}
 #nav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0}
+#link,#code{width:100%;box-sizing:border-box;margin-bottom:8px}

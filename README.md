@@ -14,4 +14,14 @@ Adding a feature: add the button in index.html, write its code in a new file in 
 
 Keep the saved names (database `bnreader`, keys `known`, `pos-<book id>`), or saved books and progress will be lost.
 
-Translation uses Claude and works only on the claude.ai page. Hosting elsewhere needs your own translation API, called from a server.
+## Links and translation on GitHub Pages
+
+The claude.ai page translates with Claude and cannot open links. For GitHub Pages, set up `server/worker.js`:
+
+1. Get a Gemini API key at https://aistudio.google.com/apikey
+2. In Cloudflare, go to Workers & Pages, create a Worker, deploy it, choose Edit code, paste `server/worker.js` and deploy.
+3. In the Worker's Settings, under Variables and Secrets, add secrets `GEMINI_API_KEY` and `APP_CODE` (any long password), and the variable `ALLOW_ORIGIN` = `https://sumaiya13-nishi.github.io`
+4. Put the Worker address in `js/config.js`.
+5. In this repository: Settings > Pages > Deploy from a branch > main.
+
+Type the same `APP_CODE` on the website. Never put the API key in this repository. Gemini's free tier has limits, and Google may use the text to improve its products.
